@@ -1,7 +1,7 @@
 # lumal-viewport-lab
 
 统一宽度 vw 的独立 Vue 验收夹具，不是新的公共包，也没有单独部署的生产站点。
-基于当前 `@lumal/* 0.1.2-beta`，用于复现普通 CSS/SCSS、模板 style、数字工具、
+基于当前 `@lumal/* 0.1.3-beta`，用于复现普通 CSS/SCSS、模板 style、数字工具、
 容器测量、Element Plus、ECharts 和 OpenLayers 的协作边界。
 
 ## 本地运行

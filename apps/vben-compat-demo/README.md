@@ -1,6 +1,6 @@
 # vben-compat-demo
 
-基于已发布的 `@lumal/* 0.1.2-beta` 的兼容层示例应用（包名 `lumal-vben-compat-demo`），演示如何在 Vben 风格的 API 之上使用 Lumal 组件库，帮助从 Vben Admin 迁移的项目接入。
+基于已发布的 `@lumal/* 0.1.3-beta` 的兼容层示例应用（包名 `lumal-vben-compat-demo`），演示如何在 Vben 风格的 API 之上使用 Lumal 组件库，帮助从 Vben Admin 迁移的项目接入。
 
 ## 技术栈
 

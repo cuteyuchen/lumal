@@ -1,5 +1,13 @@
 # @lumal/core
 
+## 0.1.3-beta (2026-12-18)
+
+- `LumalCrudTable` 新增 `table.tableProps` 配置，与默认 `height: '100%'`、`border: true`
+  合并后透传给底层 `ElTable`，支持 `spanMethod` 单元格合并等表格能力；合并对象保持引用稳定。
+- 修复菜单选中态展示：侧边栏与顶部导航的父级分组在子项命中当前路由时展示弱选中态
+  （主色文字、极浅底色、中等字重），叶子当前项保留更强的填充底色与字重，父子状态清晰可区分。
+- 与十包固定发布组同步为 0.1.3-beta，未更改其他组件、主题与 API。
+
 ## 0.1.2-beta (2026-11-12)
 
 - 新增 `@lumal/core/composables` 版本检查：`createVersionChecker` / `useVersionCheck`、

@@ -1,6 +1,6 @@
 # lumal-datav-guide
 
-基于已发布的 `@lumal/* 0.1.2-beta` 的 DataV 独立指南站，逐一演示各组件的用法与可交互的属性编辑示例。可静态托管，并通过外链形式内嵌到 [lumal-admin](../lumal-admin/README.md)（由其 `VITE_DATAV_GUIDE_URL` 指向本站）。
+基于已发布的 `@lumal/* 0.1.3-beta` 的 DataV 独立指南站，逐一演示各组件的用法与可交互的属性编辑示例。可静态托管，并通过外链形式内嵌到 [lumal-admin](../lumal-admin/README.md)（由其 `VITE_DATAV_GUIDE_URL` 指向本站）。
 
 ## 技术栈
 

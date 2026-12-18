@@ -1,5 +1,9 @@
 # @lumal/vite
 
+## 0.1.3-beta (2026-12-18)
+
+- 与十包 fixed-group 同步为 0.1.3-beta；本轮未更改本包运行时 API。
+
 ## 0.1.2-beta (2026-11-12)
 
 - 新增 `createVersionManifestPlugin`：一次构建只生成一份构建身份快照，

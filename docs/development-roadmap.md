@@ -4,11 +4,11 @@
 
 ## 当前基线
 
-- 日期：2026-11-12。
-- 工作区版本：`0.1.2-beta`（十包同版），新增 `@lumal/vite` 构建版本清单、
-  `@lumal/core/composables` 版本检查与 Admin 根级更新提示；正式门禁、同次产物与
-  registry 核验见 [发布记录](./npm-release-0.1.2-beta.md)。上一版 `0.1.1-beta` 的发布、
-  后置站点更新与 Windows Cockpit Demo 暂缓记录保留在 [历史发布记录](./npm-release-0.1.1-beta.md)，
+- 日期：2026-12-18。
+- 工作区版本：`0.1.3-beta`（十包同版），`@lumal/core` 新增 `LumalCrudTable` `table.tableProps`
+  透传并调整侧边栏/顶部导航父级分组弱选中态；正式门禁、同次产物与 registry 核验见
+  [发布记录](./npm-release-0.1.3-beta.md)。上一版 `0.1.2-beta` 的构建版本清单、版本检查与
+  后置站点更新记录保留在 [历史发布记录](./npm-release-0.1.2-beta.md)，
   不移动旧标签、不重发已发布版本。
 - 上游历史基线：`master@83464a6`，PR #9 以 `e2ac131` 合并并纳入 PR #8 历史。正式标签源提交仍为 `5d190e2`，发布分支为 `codex/release-0.0.7-beta`；发包后的文档、Skill 和旧 Admin 模式属于历史收尾，不改写标签或 tarball。历史双平台门禁和生产部署见 [合并与站点实际验收](./npm-release-0.0.7-beta.md#合并与站点实际验收)。Demo 整改基线 `3f9e184` 见 [整改验收](./cockpit-demo-remediation-2026-10-26.md)；项目类型阶段使用 `29e474e`，`0.0.5-beta` 九包及正式标签源提交 `53395dc` 的事实保留在 [历史记录](./npm-release-0.0.5-beta.md)。
 - 前一阶段提交记录（历史基线，不代表本轮工作区已提交）：

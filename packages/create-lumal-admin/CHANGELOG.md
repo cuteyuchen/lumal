@@ -1,5 +1,9 @@
 # create-lumal-admin
 
+## 0.1.3-beta (2026-12-18)
+
+- 与十包 fixed-group 同步为 0.1.3-beta；本轮未更改本包运行时 API。
+
 ## 0.1.2-beta (2026-11-12)
 
 - standard / vben-compatible 模板默认接入 `createVersionManifestPlugin` 与根级版本更新提示，
