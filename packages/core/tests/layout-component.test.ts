@@ -416,6 +416,46 @@ describe('lumal sidebar', () => {
     // _self 外链仍作为普通导航项参与选中态
     expect(wrapper.find('[data-menu-path="/inner"]').exists()).toBe(true)
   })
+
+  it('子项命中时父级菜单标记父级选中态，切换路径后同步清除', async () => {
+    const nestedMenus = [
+      {
+        children: [
+          {
+            children: [
+              { path: '/system/user/list', title: '用户列表' },
+            ],
+            path: '/system/user',
+            title: '用户管理',
+          },
+        ],
+        path: '/system',
+        title: '系统管理',
+      },
+      { path: '/dashboard', title: '工作台' },
+    ]
+
+    const wrapper = mount(LumalSidebar, {
+      global: { stubs: elementPlusStubs },
+      props: {
+        activePath: '/system/user/list',
+        menus: nestedMenus,
+      },
+    })
+
+    const outerParent = wrapper.find('[data-menu-path="/system"]')
+    const innerParent = wrapper.find('[data-menu-path="/system/user"]')
+    const leaf = wrapper.find('[data-menu-path="/system/user/list"]')
+    expect(outerParent.classes()).toContain('is-parent-active')
+    expect(innerParent.classes()).toContain('is-parent-active')
+    expect(leaf.classes()).not.toContain('is-parent-active')
+
+    await wrapper.setProps({ activePath: '/dashboard' })
+
+    expect(outerParent.classes()).not.toContain('is-parent-active')
+    expect(innerParent.classes()).not.toContain('is-parent-active')
+    expect(wrapper.find('[data-menu-path="/dashboard"]').classes()).not.toContain('is-parent-active')
+  })
 })
 
 describe('lumal tabs', () => {

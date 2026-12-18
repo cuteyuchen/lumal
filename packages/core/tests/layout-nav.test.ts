@@ -232,4 +232,51 @@ describe('lumal top nav', () => {
     expect(wrapper.find('[data-menu-path="/about"]').classes()).toContain('is-active')
     expect(wrapper.find('[data-menu-path="/dashboard"]').classes()).not.toContain('is-active')
   })
+
+  it('树形模式下父级与叶子分别标记 is-parent-active 和 is-active', async () => {
+    const wrapper = mount(LumalTopNav, {
+      global: { stubs: elementPlusStubs },
+      props: {
+        activePath: '/dashboard/workplace',
+        menus,
+        mode: 'tree',
+      },
+    })
+
+    const parent = wrapper.find('[data-menu-path="/dashboard"]')
+    const leaf = wrapper.find('[data-menu-path="/dashboard/workplace"]')
+    expect(parent.classes()).toContain('is-active')
+    expect(parent.classes()).toContain('is-parent-active')
+    expect(leaf.classes()).toContain('is-active')
+    expect(leaf.classes()).not.toContain('is-parent-active')
+
+    await wrapper.setProps({ activePath: '/about' })
+
+    const freshParent = wrapper.find('[data-menu-path="/dashboard"]')
+    expect(freshParent.classes()).not.toContain('is-active')
+    expect(freshParent.classes()).not.toContain('is-parent-active')
+    expect(wrapper.find('[data-menu-path="/about"]').classes()).not.toContain('is-parent-active')
+  })
+
+  it('flat 模式下有子级的分组只标记父级选中态，叶子项保持强选中态', async () => {
+    const wrapper = mount(LumalTopNav, {
+      global: { stubs: elementPlusStubs },
+      props: {
+        activePath: '/dashboard',
+        menus,
+        mode: 'flat',
+      },
+    })
+
+    const group = wrapper.find('[data-menu-path="/dashboard"]')
+    expect(group.classes()).toContain('is-active')
+    expect(group.classes()).toContain('is-parent-active')
+
+    await wrapper.setProps({ activePath: '/about' })
+
+    expect(wrapper.find('[data-menu-path="/dashboard"]').classes()).not.toContain('is-parent-active')
+    const leaf = wrapper.find('[data-menu-path="/about"]')
+    expect(leaf.classes()).toContain('is-active')
+    expect(leaf.classes()).not.toContain('is-parent-active')
+  })
 })

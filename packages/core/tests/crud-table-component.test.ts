@@ -71,6 +71,35 @@ describe('lumal crud table', () => {
     expect(wrapper.findAll('.el-dialog [data-field]').map(field => field.attributes('data-field'))).toEqual(['name'])
   })
 
+  it('合并 table.tableProps 透传给底层表格，并保持引用稳定避免重渲染丢失', async () => {
+    const spanMethod = vi.fn()
+    const wrapper = mount(LumalCrudTable, {
+      global: { stubs: elementPlusStubs },
+      props: {
+        rows: [{ id: 'row-1', name: '第一个' }],
+        table: {
+          columns: [{ field: 'name', label: '名称' }],
+          tableProps: {
+            spanMethod,
+            stripe: true,
+          },
+        },
+      },
+    })
+
+    const table = wrapper.findComponent(LumalSchemaTable)
+    const tableProps = table.props('tableProps')
+    expect(tableProps).toMatchObject({
+      border: true,
+      height: '100%',
+      spanMethod,
+      stripe: true,
+    })
+
+    await wrapper.setProps({ rows: [{ id: 'row-2', name: '第二个' }] })
+    expect(wrapper.findComponent(LumalSchemaTable).props('tableProps')).toBe(tableProps)
+  })
+
   it('会组合查询表单、表格、分页和 Element Plus 操作按钮', () => {
     const wrapper = mount(LumalCrudTable, {
       global: {

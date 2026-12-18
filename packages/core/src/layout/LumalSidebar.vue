@@ -99,8 +99,26 @@ defineExpose({
 }
 
 .lumal-sidebar__menu :deep(.el-menu-item.is-active) {
+  color: var(--el-color-primary);
   font-weight: 600;
   background: var(--el-color-primary-light-9);
+}
+
+/* 父级/祖先分组：主色文字 + 极浅底色，弱于叶子项的填充与字重 */
+.lumal-sidebar__menu :deep(.el-sub-menu.is-active > .el-sub-menu__title),
+.lumal-sidebar__menu :deep(.el-sub-menu.is-parent-active > .el-sub-menu__title),
+.lumal-sidebar__menu :deep(.el-sub-menu.is-active > .el-tooltip__trigger > .el-sub-menu__title),
+.lumal-sidebar__menu :deep(.el-sub-menu.is-parent-active > .el-tooltip__trigger > .el-sub-menu__title) {
+  color: var(--el-color-primary);
+  font-weight: 500;
+  background-color: color-mix(in srgb, var(--el-color-primary) 6%, transparent);
+}
+
+.lumal-sidebar__menu :deep(.el-sub-menu.is-active > .el-sub-menu__title:hover),
+.lumal-sidebar__menu :deep(.el-sub-menu.is-parent-active > .el-sub-menu__title:hover),
+.lumal-sidebar__menu :deep(.el-sub-menu.is-active > .el-tooltip__trigger > .el-sub-menu__title:hover),
+.lumal-sidebar__menu :deep(.el-sub-menu.is-parent-active > .el-tooltip__trigger > .el-sub-menu__title:hover) {
+  background-color: color-mix(in srgb, var(--el-color-primary) 10%, transparent);
 }
 
 .lumal-sidebar__menu.el-menu--collapse :deep(.el-menu-item),

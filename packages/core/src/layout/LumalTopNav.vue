@@ -46,20 +46,29 @@ function isMenuActive(item: LumalLayoutMenuItem): boolean {
     : includesMenuPath(item, props.activePath)
 }
 
+function isGroupItem(item: LumalLayoutMenuItem): boolean {
+  return (item.children?.filter(child => !child.hidden).length ?? 0) > 0
+}
+
 function resolveFlatMenuAttrs(item: LumalLayoutMenuItem): Record<string, unknown> {
   const active = isMenuActive(item)
+  const activeClasses = {
+    'is-active': active,
+    // 顶级分组（如混合导航的父级入口）只做弱选中提示，与叶子项强选中态区分。
+    'is-parent-active': active && isGroupItem(item),
+  }
   return isExternalAction(item)
     ? {
         class: [
           'el-menu-item',
           'lumal-top-nav__external-item',
-          { 'is-active': active },
+          activeClasses,
         ],
         role: 'menuitem',
         tabindex: -1,
       }
     : {
-        class: { 'is-active': active },
+        class: activeClasses,
         index: item.path,
       }
 }
@@ -185,13 +194,31 @@ defineExpose({
   background-color: var(--el-fill-color-light) !important;
 }
 
-.lumal-top-nav :deep(.el-menu-item.is-active),
+/* 父级/祖先分组：仅主色文字与极浅底色，作为弱选中提示 */
 .lumal-top-nav :deep(.el-sub-menu.is-active > .el-sub-menu__title),
-.lumal-top-nav :deep(.el-sub-menu.is-active > .el-tooltip__trigger > .el-sub-menu__title) {
+.lumal-top-nav :deep(.el-sub-menu.is-active > .el-tooltip__trigger > .el-sub-menu__title),
+.lumal-top-nav :deep(.el-sub-menu.is-parent-active > .el-sub-menu__title),
+.lumal-top-nav :deep(.el-sub-menu.is-parent-active > .el-tooltip__trigger > .el-sub-menu__title),
+.lumal-top-nav :deep(.el-menu-item.is-parent-active) {
+  color: var(--el-color-primary) !important;
+  background-color: color-mix(in srgb, var(--el-color-primary) 6%, transparent) !important;
+  border-bottom: 0 !important;
+  font-weight: 500;
+}
+
+/* 叶子当前项：更明显的填充底色与字重，强于父级分组 */
+.lumal-top-nav :deep(.el-menu-item.is-active:not(.is-parent-active)) {
   color: var(--el-color-primary) !important;
   background-color: color-mix(in srgb, var(--el-color-primary) 12%, transparent) !important;
   border-bottom: 0 !important;
   font-weight: 600;
+}
+
+.lumal-top-nav :deep(.el-sub-menu.is-active > .el-sub-menu__title:hover),
+.lumal-top-nav :deep(.el-sub-menu.is-parent-active > .el-sub-menu__title:hover),
+.lumal-top-nav :deep(.el-menu-item.is-parent-active:not(.is-disabled):hover),
+.lumal-top-nav :deep(.el-menu-item.is-parent-active:not(.is-disabled):focus) {
+  background-color: color-mix(in srgb, var(--el-color-primary) 10%, transparent) !important;
 }
 
 .lumal-top-nav :deep(.el-menu--horizontal > .el-menu-item.is-active),

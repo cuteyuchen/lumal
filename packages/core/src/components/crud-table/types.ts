@@ -82,6 +82,7 @@ export interface CrudTableConfig {
   actionWidth?: number | string
   mobileActionWidth?: number | string
   emptyText?: string
+  tableProps?: Record<string, unknown>
 }
 
 export type CrudTableColumn<T extends SchemaTableRecord = SchemaTableRow> = SchemaTableColumn<T> & {

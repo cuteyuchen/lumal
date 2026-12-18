@@ -35,7 +35,7 @@ function handleSelect(path: string): void {
   <ElSubMenu
     v-if="visibleChildren.length"
     :index="item.path"
-    :class="{ 'is-active': isActive }"
+    :class="{ 'is-active': isActive, 'is-parent-active': isActive }"
   >
     <template #title>
       <LumalIcon v-if="item.icon" :name="item.icon" :size="16" />

@@ -129,6 +129,11 @@ const resolvedFormSchemas = computed(() => deriveCrudFormSchemas(resolvedAllColu
 const resolvedRowKey = computed(() => props.table?.rowKey ?? props.rowKey)
 const resolvedSelection = computed(() => props.table?.selection ?? props.selection)
 const resolvedEmptyText = computed(() => props.table?.emptyText ?? props.emptyText)
+const resolvedTableProps = computed<Record<string, unknown>>(() => ({
+  height: '100%',
+  border: true,
+  ...props.table?.tableProps,
+}))
 const responsiveQueryColumns = shallowRef(3)
 const queryColumns = computed(() => Math.max(1, props.query?.columns ?? responsiveQueryColumns.value))
 const queryCollapsible = computed(() => props.query?.collapsible ?? false)
@@ -664,7 +669,7 @@ defineExpose({
           :auto-resize="table?.autoResize ?? true"
           :action-width="table?.actionWidth"
           :mobile-action-width="table?.mobileActionWidth"
-          :table-props="{ height: '100%', border: true }"
+          :table-props="resolvedTableProps"
           @selection-change="selectionState.update"
         >
           <template v-if="$slots['table-title'] || title" #toolbar-title>

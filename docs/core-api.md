@@ -411,7 +411,7 @@ CRUD 会转发 `query-{field}`、`table-{field}`、`form-{field}`、`table-title
 推荐使用六个配置对象组织复杂页面：
 
 - `query`：schemas、列数、折叠、label width 和查询文案。
-- `table`：columns、rowKey、selection、列设置、自动 resize 和操作列宽度。
+- `table`：columns、rowKey、selection、列设置、自动 resize、操作列宽度和 `tableProps`。`table.tableProps` 会与默认的 `height: '100%'`、`border: true` 合并后透传给底层 `ElTable`，可用于 `spanMethod` 单元格合并等场景。
 - `toolbar`：业务操作位置、新增、批量删除、刷新、导出及对应文案。
 - `actions`：查看、编辑、删除的行级显示函数、文案和删除确认策略。
 - `dialog`：标题、宽度、提交文案和脏表单关闭确认。

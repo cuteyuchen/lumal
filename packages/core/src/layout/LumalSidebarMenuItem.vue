@@ -4,6 +4,7 @@ import { LumalIcon } from '@lumal/icons-vue'
 import { ElMenuItem, ElSubMenu } from 'element-plus'
 import { computed } from 'vue'
 import LumalMenuBadge from './LumalMenuBadge.vue'
+import { includesMenuPath } from './state/menu-layout'
 
 /***********************属性定义*********************/
 const props = defineProps<{
@@ -20,6 +21,11 @@ const emit = defineEmits<{
 /***********************菜单状态*********************/
 const visibleChildren = computed(() => props.item.children?.filter(child => !child.hidden) ?? [])
 const hasChildren = computed(() => visibleChildren.value.length > 0)
+// 父级分组命中当前路由时只做弱选中提示，与叶子菜单的强选中态区分开。
+const isParentActive = computed(() => {
+  const activePath = props.activePath ?? ''
+  return hasChildren.value && activePath.length > 0 && includesMenuPath(props.item, activePath)
+})
 // 新开页外链只是“打开动作”，不是页面跳转，不能进入 ElMenu 的选中态追踪，
 // 否则点击后 ElMenu 内部 activeIndex 会停留在外链项，与实际显示的页面不一致。
 const isExternalAction = computed(() => Boolean(props.item.externalLink) && props.item.externalTarget !== '_self')
@@ -34,6 +40,7 @@ function handleSelect(path: string): void {
   <ElSubMenu
     v-if="hasChildren"
     class="lumal-sidebar-menu-item"
+    :class="{ 'is-parent-active': isParentActive }"
     :index="item.path"
     :title="collapsed ? item.title : undefined"
   >
